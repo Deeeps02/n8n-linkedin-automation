@@ -36,13 +36,13 @@ Tech Stack
 
 
 
-\- \*\*Automation Platform:\*\* n8n
+\- Automation Platform: n8n
 
-\- \*\*Workflow Format:\*\* JSON
+\- Workflow Format: JSON
 
-\- \*\*Version Control:\*\* Git
+\- Version Control: Git
 
-\- \*\*Repository Hosting:\*\* GitHub
+\- Repository Hosting: GitHub
 
 
 
