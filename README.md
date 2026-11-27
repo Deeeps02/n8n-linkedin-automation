@@ -144,3 +144,50 @@ Workflow Screenshot
 
 ![LinkedIn Automation Workflow](screenshots/linkedin-automation.png)
 
+
+System Architecture
+
+```mermaid
+flowchart TD
+    A["Schedule Trigger<br/>8 AM, 1 PM, 8 PM"]
+
+    A --> B["Google Sheets - Path 1"]
+    A --> C["Google Sheets - Path 2"]
+
+    B --> D["Check Pending Status"]
+    D --> E["Loop Over Items"]
+    E --> F{"Image URL Exists?"}
+
+    F -->|Yes| G["Download Image"]
+    F -->|No| H["AI Agent - Text Content"]
+
+    G --> I["AI Agent - Image Content"]
+    I --> J["Gemini + Structured Output"]
+    J --> K["Merge Content and Image"]
+    K --> L["Prepare Publishing Assets"]
+
+    L --> M["LinkedIn Personal Post"]
+    L --> N["LinkedIn Organisation Post"]
+
+    H --> O["Generate Text Content"]
+    O --> P["LinkedIn Personal / Organisation Text Posts"]
+
+    M --> Q["Update Google Sheets"]
+    N --> Q
+    P --> Q
+
+    C --> R["Check Pending Status"]
+    R --> S["Loop Over Items"]
+    S --> T["Download Image"]
+    T --> U["AI Agent - Content Generation"]
+
+    U --> V["Gemini + Structured Output"]
+    V --> W["Prepare Image and Content"]
+    W --> X["LinkedIn Publishing"]
+    X --> Y["Update Google Sheets"]
+
+    Q --> Z["Gmail Notification"]
+    Y --> AA["Gmail Notification"]
+```
+
+
