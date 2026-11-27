@@ -140,3 +140,7 @@ GitHub: \[Deeeps02](https://github.com/Deeeps02)
 
 \*Developed as a practical workflow automation project.\*
 
+Workflow Screenshot
+
+![LinkedIn Automation Workflow](screenshots/linkedin-automation.png)
+
