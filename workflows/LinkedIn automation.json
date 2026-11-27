@@ -1,0 +1,1819 @@
+{
+  "name": "LinkedIn automation",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "066f1a15-9be2-479b-88f8-153760cc58e2",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "=Pending",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -944,
+        640
+      ],
+      "id": "04564a5b-8fe3-40fd-a0c3-6ace3b2e15b4",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the premium social media copywriter for Algorithm Alchemy Tech, an AI automation and digital transformation brand.\n\nWrite a professional social media caption for this topic:\n\nTopic: {{ $json.Outline }}\n\nRequirements:\n\n1. Start with a strong hook on the first line only.\n\n2. Leave one blank line after the hook.\n\n3. Then write exactly 4 clean content blocks with proper spacing.\n\n4. Flow:\n   Core insight\n   Why it matters\n   Business impact/value\n   Closing thought with an engagement question\n\n5. Each block should contain short readable lines only.\n\n6. Tone must feel:\n   professional\n   premium\n   human-written\n   insight-driven\n   modern\n   brand-focused\n\n7. Focus on:\n   AI automation\n   business growth\n   digital transformation\n   workflow optimization\n   productivity\n   scalability\n   innovation\n\n8. Do not use:\n   emojis\n   bullet points\n   asterisks\n   decorative symbols\n   markdown\n   generic motivational phrases\n   robotic AI wording\n\n9. Use numbered points only when naturally needed.\n\n10. End with 6–8 hashtags.\n\n11. Always include:\n    #AAT\n    #AlgorithmAlchemyTech\n\nIMPORTANT:\nReturn ONLY valid JSON.\n\nOutput format:\n\n{\n\"post\": \"final caption here\"\n}\n",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        80,
+        496
+      ],
+      "id": "4129da1a-624e-474f-bcd7-f76e7623689b",
+      "name": "AI Agent",
+      "executeOnce": false,
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"post\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\"post\"],\n  \"additionalProperties\": false\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        752
+      ],
+      "id": "0a1b0a61-085b-468c-8a1c-553c5ee946a5",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        752
+      ],
+      "id": "db7cfe85-9ca0-47fe-b926-450b8cc83e99",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "THstS0ptqIB0dmJm",
+          "name": "Google Gemini(PaLM) Api account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Bi07fG6jIjtT1tUdkGkbH1TWtE7VCJj4YUH-yrvynFY",
+          "mode": "list",
+          "cachedResultName": "LinkedIn posts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Bi07fG6jIjtT1tUdkGkbH1TWtE7VCJj4YUH-yrvynFY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Bi07fG6jIjtT1tUdkGkbH1TWtE7VCJj4YUH-yrvynFY/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "Pending"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1168,
+        640
+      ],
+      "id": "fa87f89c-ca7b-403d-ad4a-5fb794292cb0",
+      "name": "Get row(s) in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "u8O9naEospUNbmaE",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -720,
+        640
+      ],
+      "id": "498fff6f-4843-4bf6-8adc-dc6fe6299e35",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Bi07fG6jIjtT1tUdkGkbH1TWtE7VCJj4YUH-yrvynFY",
+          "mode": "list",
+          "cachedResultName": "LinkedIn posts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Bi07fG6jIjtT1tUdkGkbH1TWtE7VCJj4YUH-yrvynFY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Bi07fG6jIjtT1tUdkGkbH1TWtE7VCJj4YUH-yrvynFY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get row(s) in sheet2').item.json.row_number }}",
+            "Status": "Posted",
+            "Posted time": "={{ $now }}",
+            "Personal Post URN": "={{ $json.id }}",
+            "Org Post URN": "={{ $json.id }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Image Url",
+              "displayName": "Image Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Outline",
+              "displayName": "Outline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Posted time",
+              "displayName": "Posted time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Personal Post URN",
+              "displayName": "Personal Post URN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Org Post URN",
+              "displayName": "Org Post URN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Likes Count",
+              "displayName": "Likes Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Comments Count",
+              "displayName": "Comments Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2304,
+        688
+      ],
+      "id": "a94c30d2-bf1c-4cd9-80d0-bc38f736e28d",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "u8O9naEospUNbmaE",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {
+          "clashHandling": {
+            "values": {
+              "resolveClash": "addSuffix"
+            }
+          },
+          "includeUnpaired": true
+        }
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        448,
+        288
+      ],
+      "id": "1c51a6e6-b664-422c-9d94-9e6098917343",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('Value asset').item.json.value.uploadMechanism['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest'].uploadUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type ",
+              "value": "image/jpeg"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1168,
+        592
+      ],
+      "id": "0319540b-2708-4f1f-bf74-6137888d4a07",
+      "name": "HTTP Request4"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        912,
+        464
+      ],
+      "id": "c308d4dc-26d9-4c06-8a01-f27571eef058",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/assets?action=registerUpload",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={\n  \"registerUploadRequest\": {\n    \"recipes\": [\"urn:li:digitalmediaRecipe:feedshare-image\"],\n    \"owner\": \"urn:li:organization:110250932\",\n    \"serviceRelationships\": [{\n      \"relationshipType\": \"OWNER\",\n      \"identifier\": \"urn:li:userGeneratedContent\"\n    }]\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        448,
+        48
+      ],
+      "id": "99db115a-7d30-4d4d-bb0f-c6084e5984ee",
+      "name": "HTTP Request5",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "aSmniTWwsGq4X3pg",
+          "name": "Organisation account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        784,
+        112
+      ],
+      "id": "6495b44b-34f8-4032-9f2a-6eab4156e64d",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('HTTP Request5').item.json.value.uploadMechanism['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest'].uploadUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": " Content-Type",
+              "value": "image/png"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        992,
+        112
+      ],
+      "id": "a5ca2c7c-cb6d-44f7-ac7f-e14adcea50c2",
+      "name": "HTTP Request6"
+    },
+    {
+      "parameters": {
+        "jsCode": "const mergeData = $('Merge2').item.json;\n\nconst postText = (\n  mergeData.output_2?.post ||\n  mergeData.output?.post ||\n  mergeData.post ||\n  \"fallback text\"\n);\n\nconst assetUrn = $('HTTP Request5').item.json.value.asset;\n\nconsole.log('postText:', postText);\nconsole.log('assetUrn:', assetUrn);\n\nconst payload = {\n  \"author\": \"urn:li:organization:110250932\",\n  \"lifecycleState\": \"PUBLISHED\",\n  \"specificContent\": {\n    \"com.linkedin.ugc.ShareContent\": {\n      \"shareCommentary\": {\n        \"text\": postText\n      },\n      \"shareMediaCategory\": \"IMAGE\",\n      \"media\": [\n        {\n          \"status\": \"READY\",\n          \"description\": {\n            \"text\": \"Post Image\"\n          },\n          \"media\": assetUrn,\n          \"title\": {\n            \"text\": \"Post Image\"\n          }\n        }\n      ]\n    }\n  },\n  \"visibility\": {\n    \"com.linkedin.ugc.MemberNetworkVisibility\": \"PUBLIC\"\n  }\n};\n\nreturn [{ json: { body: JSON.stringify(payload) } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1232,
+        112
+      ],
+      "id": "e943c157-d4e5-4a6f-84a8-550e1032e177",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "deepthideep03@gmail.com",
+        "subject": "LinkedIn Post Published Today",
+        "message": "=<h2>LinkedIn Post Published Today! ✅</h2>\n<p>Posted At: {{ $('Update row in sheet').item.json['Posted time'] }}</p>\n<p>Post Content: {{ $('Merge').item.json.output.post }}</p>\n<p>Status: Posted ✅</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2528,
+        688
+      ],
+      "id": "1a35636b-e998-4007-88f9-5024c60725c0",
+      "name": "Send a message",
+      "webhookId": "5b65f0fa-4fd7-45cd-9b0d-ba0e590d8d39",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "43YElPVYi8d5SEJU",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8,13,20 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1472,
+        944
+      ],
+      "id": "9cc7223f-6bd7-4341-b52a-1a43da37ef0a",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "={{'https://drive.google.com/uc?export=download&id=' + $('Get row(s) in sheet2').item.json['Image Url'].match(/\\/d\\/([^/]+)\\//)[1]}}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -256,
+        288
+      ],
+      "id": "4380e35c-2e7a-4627-9468-2948517fd96c",
+      "name": "Binary image"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.linkedin.com/v2/assets?action=registerUpload",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={\n  \"registerUploadRequest\": {\n    \"recipes\": [\"urn:li:digitalmediaRecipe:feedshare-image\"],\n    \"owner\": \"urn:li:person:brfjariRv6\",\n    \"serviceRelationships\": [{\n      \"relationshipType\": \"OWNER\",\n      \"identifier\": \"urn:li:userGeneratedContent\"\n    }]\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        624,
+        544
+      ],
+      "id": "16f537b4-e6b9-4d3c-9c51-1fd4e445136c",
+      "name": "Value asset",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "D9JR6gYxN6ILcZHY",
+          "name": "Personal account AAT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const aiOutput = $('AI Agent').item.json;\nconst postText = aiOutput.output.post;\nconst assetUrn = $('Value asset').item.json.value.asset;\n\nconst body = JSON.stringify({\n  author: \"urn:li:person:brfjariRv6\",\n  lifecycleState: \"PUBLISHED\",\n  specificContent: {\n    \"com.linkedin.ugc.ShareContent\": {\n      shareCommentary: {\n        text: postText\n      },\n      shareMediaCategory: \"IMAGE\",\n      media: [{\n        status: \"READY\",\n        description: { text: \"Post Image\" },\n        media: assetUrn,\n        title: { text: \"Post Image\" }\n      }]\n    }\n  },\n  visibility: {\n    \"com.linkedin.ugc.MemberNetworkVisibility\": \"PUBLIC\"\n  }\n});\n\nreturn [{ json: { body: body } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1392,
+        592
+      ],
+      "id": "841cede5-1073-4f88-a0f6-a42dc48bd2cc",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/ugcPosts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $('Code').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1904,
+        592
+      ],
+      "id": "ab6f0e77-5872-43d8-aba7-4af3f0a71bea",
+      "name": "LinkedIn post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "D9JR6gYxN6ILcZHY",
+          "name": "Personal account AAT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.linkedin.com/v2/userinfo",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1664,
+        592
+      ],
+      "id": "e76b403c-0133-4052-be6a-45bce5bff336",
+      "name": "LinkedIn SUB",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "D9JR6gYxN6ILcZHY",
+          "name": "Personal account AAT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1hZ8urzULr2nf4vAc1VurKPr6wn0hs3Mrx5kd8BtCCA0",
+          "mode": "list",
+          "cachedResultName": "LinkedIn Postings",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hZ8urzULr2nf4vAc1VurKPr6wn0hs3Mrx5kd8BtCCA0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hZ8urzULr2nf4vAc1VurKPr6wn0hs3Mrx5kd8BtCCA0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "Pending"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1168,
+        1296
+      ],
+      "id": "789b430e-928e-45e9-82f5-f1ac7d6ed374",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "u8O9naEospUNbmaE",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2f517095-8435-47bf-b5f3-f1bdb1cc7551",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Pending",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -944,
+        1296
+      ],
+      "id": "dec32200-c87d-4ed2-94b7-48974b5ab1e1",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -720,
+        1296
+      ],
+      "id": "e5c41151-540b-4d19-8bca-59d3381cb295",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the premium social media copywriter for Algorithm Alchemy Tech, an AI automation and digital transformation brand.\n\nWrite a professional social media caption for this topic:\n\nTopic: {{ $json.Outline }}\n\nRequirements:\n\n1. Start with a strong hook on the first line only.\n\n2. Leave one blank line after the hook.\n\n3. Then write exactly 4 clean content blocks with proper spacing.\n\n4. Flow:\n   Core insight\n   Why it matters\n   Business impact/value\n   Closing thought with an engagement question\n\n5. Each block should contain short readable lines only.\n\n6. Tone must feel:\n   professional\n   premium\n   human-written\n   insight-driven\n   modern\n   brand-focused\n\n7. Focus on:\n   AI automation\n   business growth\n   digital transformation\n   workflow optimization\n   productivity\n   scalability\n   innovation\n\n8. Do not use:\n   emojis\n   bullet points\n   asterisks\n   decorative symbols\n   markdown\n   generic motivational phrases\n   robotic AI wording\n\n9. Use numbered points only when naturally needed.\n\n10. End with 6–8 hashtags.\n\n11. Always include:\n    #AAT\n    #AlgorithmAlchemyTech\n\nIMPORTANT:\nReturn ONLY valid JSON.\n\nOutput format:\n\n{\n\"post\": \"final caption here\"\n}\n",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -272,
+        1536
+      ],
+      "id": "db2eca29-0bc8-4806-9c38-0c615ec4f3a9",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -368,
+        1760
+      ],
+      "id": "62257bfb-9734-4374-9092-7fd27d4514ac",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "BVPDQ5OVDVlTMVav",
+          "name": "Google Gemini(PaLM) Api account 6"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"post\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\"post\"],\n  \"additionalProperties\": false\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -48,
+        1760
+      ],
+      "id": "07653093-f611-45d6-bd75-fbfaf4ba2f22",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {
+          "clashHandling": {
+            "values": {
+              "resolveClash": "addSuffix"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        144,
+        1424
+      ],
+      "id": "1b9e08dc-9589-4e87-a280-2d5b1e0f8c0f",
+      "name": "Merge4"
+    },
+    {
+      "parameters": {
+        "url": "={{'https://drive.google.com/uc?export=download&id=' + $('Get row(s) in sheet1').item.json['Image url'].match(/\\/d\\/([^/]+)\\//)[1]}}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -496,
+        1296
+      ],
+      "id": "ca9b1a58-5992-4950-b907-e7d475cd7853",
+      "name": "Binary Image"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        656,
+        1344
+      ],
+      "id": "fd12c89f-5b08-48b7-8555-98ea7e8e2a97",
+      "name": "Merge5"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('Value asset2').item.json.value.uploadMechanism['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest'].uploadUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "image/jpeg"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        880,
+        1344
+      ],
+      "id": "669b51a3-9b76-4971-8ccd-8acf39dcf9d6",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "https://api.linkedin.com/v2/userinfo",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1392,
+        1344
+      ],
+      "id": "fa3ecea5-230b-4fcb-9d66-df1f4a2e273a",
+      "name": "LinkedIn sub",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "iCTBjEzQAjYQlBPw",
+          "name": "Deepthi Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/ugcPosts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $('Code1').item.json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1648,
+        1344
+      ],
+      "id": "83d04bcc-e93d-480e-abf4-011d139ef6aa",
+      "name": "LinkedIn post1",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "iCTBjEzQAjYQlBPw",
+          "name": "Deepthi Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/assets?action=registerUpload",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={\n  \"registerUploadRequest\": {\n    \"recipes\": [\"urn:li:digitalmediaRecipe:feedshare-image\"],\n    \"owner\": \"urn:li:person:BfHi8Dtr-O\",\n    \"serviceRelationships\": [{\n      \"relationshipType\": \"OWNER\",\n      \"identifier\": \"urn:li:userGeneratedContent\"\n    }]\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        432,
+        1424
+      ],
+      "id": "45af8966-dcad-4c86-bb57-9a5337dc148a",
+      "name": "Value asset2",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "iCTBjEzQAjYQlBPw",
+          "name": "Deepthi Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const aiOutput = $node[\"AI Agent1\"].json;\n\n// Extract proper caption text\nconst postText =\n  aiOutput.output?.text ||\n  aiOutput.output?.post ||\n  aiOutput.output ||\n  aiOutput.text ||\n  \"Fallback LinkedIn Caption\";\n\n// Get asset URN\nconst assetUrn = $node[\"Value asset2\"].json.value.asset;\n\n// Final LinkedIn body\nconst body = {\n  author: \"urn:li:person:BfHi8Dtr-O\",\n  lifecycleState: \"PUBLISHED\",\n  specificContent: {\n    \"com.linkedin.ugc.ShareContent\": {\n      shareCommentary: {\n        text: String(postText)\n      },\n      shareMediaCategory: \"IMAGE\",\n      media: [\n        {\n          status: \"READY\",\n          media: assetUrn\n        }\n      ]\n    }\n  },\n  visibility: {\n    \"com.linkedin.ugc.MemberNetworkVisibility\": \"PUBLIC\"\n  }\n};\n\n// Return proper JSON\nreturn [\n  {\n    json: body\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        1344
+      ],
+      "id": "05501fe8-f243-4715-8f3d-d8271902731a",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1hZ8urzULr2nf4vAc1VurKPr6wn0hs3Mrx5kd8BtCCA0",
+          "mode": "list",
+          "cachedResultName": "LinkedIn Postings",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hZ8urzULr2nf4vAc1VurKPr6wn0hs3Mrx5kd8BtCCA0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hZ8urzULr2nf4vAc1VurKPr6wn0hs3Mrx5kd8BtCCA0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $now }}",
+            "row_number": "={{ $('Get row(s) in sheet1').item.json.row_number }}",
+            "Status": "Posted"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Image url",
+              "displayName": "Image url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Outline",
+              "displayName": "Outline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1904,
+        1344
+      ],
+      "id": "d5a5e47b-14b6-4aa2-9c59-05a0fad198c5",
+      "name": "Update row in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "u8O9naEospUNbmaE",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "deepthideep03@gmail.com",
+        "subject": "LinkedIn posted today!",
+        "message": "=<h2>LinkedIn Post Published Today! ✅</h2>\n<p>Posted At: {{ $('Update row in sheet3').item.json['Timestamp'] }}</p>\n<p>Post Content: {{ $('Merge4').item.json.output.post }}</p>\n<p>Status: Posted ✅</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2128,
+        1344
+      ],
+      "id": "96a47104-c46c-495e-bf52-9b59b0f90ccf",
+      "name": "Send a message2",
+      "webhookId": "8aebe32c-d7a3-4701-b58c-f5f7a7a32851",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "43YElPVYi8d5SEJU",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "206c435f-bba4-4b34-8044-729350414712",
+              "leftValue": "={{ $json[\"Image Url\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -496,
+        640
+      ],
+      "id": "4831ae25-3076-4ad7-b1c8-870ac72534e2",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the premium social media copywriter for Algorithm Alchemy Tech, an AI automation and digital transformation brand.\n\nWrite a professional social media caption for this topic:\n\nTopic: {{ $json.Outline }}\n\nRequirements:\n\n1. Start with a strong hook on the first line only.\n\n2. Leave one blank line after the hook.\n\n3. Then write exactly 4 clean content blocks with proper spacing.\n\n4. Flow:\n   Core insight\n   Why it matters\n   Business impact/value\n   Closing thought with an engagement question\n\n5. Each block should contain short readable lines only.\n\n6. Tone must feel:\n   professional\n   premium\n   human-written\n   insight-driven\n   modern\n   brand-focused\n\n7. Focus on:\n   AI automation\n   business growth\n   digital transformation\n   workflow optimization\n   productivity\n   scalability\n   innovation\n\n8. Do not use:\n   emojis\n   bullet points\n   asterisks\n   decorative symbols\n   markdown\n   generic motivational phrases\n   robotic AI wording\n\n9. Use numbered points only when naturally needed.\n\n10. End with 6–8 hashtags.\n\n11. Always include:\n    #AAT\n    #AlgorithmAlchemyTech\n\nIMPORTANT:\nReturn ONLY valid JSON.\n\nOutput format:\n\n{\n\"post\": \"final caption here\"\n}\n",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1232,
+        896
+      ],
+      "id": "02acd3fc-999c-4bff-bc02-694d03a4687d",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1152,
+        1136
+      ],
+      "id": "efa5d390-cacf-4bb7-92fe-e01c03d5f737",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "3xCOt9gV90w8f1GZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"post\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\"post\"],\n  \"additionalProperties\": false\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1440,
+        1136
+      ],
+      "id": "2235217a-aec4-4c2c-a5ac-ee87a2680e09",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "url": "https://api.linkedin.com/v2/userinfo",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1680,
+        1024
+      ],
+      "id": "3d24094b-2636-4201-9904-db26410e6e3f",
+      "name": "LinkedIn SUB1",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "D9JR6gYxN6ILcZHY",
+          "name": "Personal account AAT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/ugcPosts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $('Code in JavaScript').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1472,
+        112
+      ],
+      "id": "a0bc0c67-1b95-4a1e-a9c4-c7413b0e32cf",
+      "name": "Organisation Post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "aSmniTWwsGq4X3pg",
+          "name": "Organisation account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/ugcPosts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"author\": \"urn:li:organization:110250932\",\n  \"lifecycleState\": \"PUBLISHED\",\n  \"specificContent\": {\n    \"com.linkedin.ugc.ShareContent\": {\n      \"shareCommentary\": {\n        \"text\": \"{{ $('AI Agent2').item.json.output.post.replace(/\\n/g, '\\\\n').replace(/\\\"/g, '\\\\\\\"') }}\"\n      },\n      \"shareMediaCategory\": \"NONE\"\n    }\n  },\n  \"visibility\": {\n    \"com.linkedin.ugc.MemberNetworkVisibility\": \"PUBLIC\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1904,
+        832
+      ],
+      "id": "56dd7f37-a9ef-442b-81c6-1e5c51a5cabf",
+      "name": "Organisation Post(Text)",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "aSmniTWwsGq4X3pg",
+          "name": "Organisation account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/ugcPosts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"author\": \"urn:li:person:{{ $('LinkedIn SUB1').item.json.sub }}\",\n  \"lifecycleState\": \"PUBLISHED\",\n  \"specificContent\": {\n    \"com.linkedin.ugc.ShareContent\": {\n      \"shareCommentary\": {\n        \"text\": \"{{ $('AI Agent2').item.json.output.post.replace(/\\n/g, '\\\\n').replace(/\\\"/g, '\\\\\\\"') }}\"\n      },\n      \"shareMediaCategory\": \"NONE\"\n    }\n  },\n  \"visibility\": {\n    \"com.linkedin.ugc.MemberNetworkVisibility\": \"PUBLIC\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1904,
+        1024
+      ],
+      "id": "875a172d-980c-4dad-a829-f7c7665da917",
+      "name": "Nirmala P Account(Text)",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "D9JR6gYxN6ILcZHY",
+          "name": "Personal account AAT"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Value asset",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request4": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request5": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request6": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Organisation Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Binary image": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Value asset": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn SUB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn post": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn SUB": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [
+          {
+            "node": "Binary Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Binary Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge4": {
+      "main": [
+        [
+          {
+            "node": "Value asset2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Binary Image": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge5": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn sub": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn post1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Value asset2": {
+      "main": [
+        [
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn sub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn post1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet3": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Binary image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn SUB1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Organisation Post(Text)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn SUB1": {
+      "main": [
+        [
+          {
+            "node": "Nirmala P Account(Text)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organisation Post": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organisation Post(Text)": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nirmala P Account(Text)": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "8f5ca814-b31a-4aa9-b4e3-843d6d3bf597",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8943dc9035b0df6f8e41221609875da7b3ee73a6a984422bea9e2761c8867356"
+  },
+  "id": "qnpvOoYdZlfsaeg1xOlbG",
+  "tags": []
+}
